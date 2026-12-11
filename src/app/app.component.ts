@@ -1,25 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import { Http, Response } from '@angular/http';
+import { Component, OnInit, signal } from '@angular/core';
 import { AppService } from './app.service';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-
 export class AppComponent implements OnInit {
-  pageTitle: string = '';
-  errorMessage: string = '';
-  
-  constructor(private _appService: AppService) { }
-    ngOnInit(): void {
-        this._appService.sayHello()
-            .subscribe(result => {
-                this.pageTitle = result;
-            },
-            error => {
-                this.errorMessage = <any>error
-            });
-    }
+  readonly pageTitle = signal('');
+  readonly errorMessage = signal('');
+
+  constructor(private readonly appService: AppService) {}
+
+  ngOnInit(): void {
+    this.appService.sayHello().subscribe({
+      next: result => this.pageTitle.set(result),
+      error: (error: Error) => this.errorMessage.set(error.message)
+    });
+  }
 }

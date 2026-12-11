@@ -1,27 +1,27 @@
 # Ng2AspCore
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.6.6.
+An Angular client backed by ASP.NET Core. The client displays the greeting returned by `/api/hello`; the `/api/values` sample endpoints are also available.
 
-## Development server
+## Build and run
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Requires Node.js 24 LTS (or another Node version supported by Angular 22) and the .NET 10 SDK.
 
-## Code scaffolding
+```sh
+npm ci
+npm test
+npm run build
+dotnet run --urls http://127.0.0.1:5000
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Open http://127.0.0.1:5000/. For Angular development with live reload, keep the .NET host running on port 5000 and run `npm start` in a separate shell. The development server forwards `/api/*` requests to .NET.
 
-## Build
+## Publish or run in Docker
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+Run `npm run build` before `dotnet publish -c Release`. The Docker build compiles both pieces from source:
 
-## Running unit tests
+```sh
+docker build -t ng2aspcore .
+docker run --rm -p 8123:8080 ng2aspcore
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Generated web assets and .NET build outputs are not checked in. The Azure notes in `src/notes.txt` describe the historical manual deployment, not a current deployment workflow.

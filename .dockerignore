@@ -1,0 +1,6 @@
+.git
+.angular
+bin
+obj
+node_modules
+wwwroot

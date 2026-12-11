@@ -1,19 +1,12 @@
-import { BrowserModule } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
-import { HttpModule } from '@angular/http';
+import { BrowserModule } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
-import { AppService } from './app.service';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    HttpModule
-  ],
-  providers: [AppService],
+  declarations: [AppComponent],
+  imports: [BrowserModule],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
-
-export class AppModule { }
+export class AppModule {}
